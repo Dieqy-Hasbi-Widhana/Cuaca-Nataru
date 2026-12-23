@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waspada Cuaca Ekstrem Menjelang Nataru 2026/2027</title>
+<meta name="claude:search" content="Visual explainer animasi berbahasa Indonesia tentang 16 provinsi berstatus siaga cuaca ekstrem menjelang Nataru 2026/2027 menurut BMKG. Lima scene otomatis: peta skematis wilayah siaga, pola musim siklon tropis, dan imbauan perjalanan. Ada tombol play dan pause. Bergaya jurnalisme editorial.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--bg:#f6f5f2;--ink:#0f1f3d;--mute:#5d6b82;--land:#d3d9e3;--sea:#e8edf5;--red:#b3262e;--south:#1f4e8c;--north:#0e7c86;--card:#fff;--line:#c9d1de;--cloud:#56627a;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1426;--ink:#eef2f9;--mute:#9fb0c9;--land:#2a3a58;--sea:#122038;--red:#e0555c;--south:#5b93dd;--north:#3fb3bd;--card:#14233f;--line:#2b3c5c;--cloud:#8a97b0}}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+#stage{position:fixed;inset:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.scene{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top,0px)) 18px calc(72px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;visibility:hidden;max-width:1100px;margin:0 auto;overflow:hidden}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+h1{font-size:clamp(34px,10vw,76px)}
+h2{font-size:clamp(24px,7vw,46px)}
+.sub{font-size:clamp(14px,3.8vw,20px);color:var(--mute);line-height:1.4;max-width:34em}
+svg{display:block;width:100%;height:auto;max-height:46dvh}
+.bignum{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bignum b{font-size:clamp(64px,22vw,130px);line-height:.9;color:var(--red);font-weight:800}
+.chip{display:inline-block;border:1px solid var(--ink);padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:99px}
+.land{fill:var(--land);stroke:var(--bg);stroke-width:1.5}
+.hl{fill:var(--red);opacity:.9}
+.badge{fill:var(--bg);stroke:var(--red);stroke-width:1.5}
+.bt{font:700 10px sans-serif;fill:var(--red);text-anchor:middle;dominant-baseline:central}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.card{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:6px 8px;font-size:12.5px;font-weight:600;border-radius:4px}
+.card i{font-style:normal;font-size:11px;color:var(--red);font-weight:800;min-width:14px}
+.note{font-size:11.5px;color:var(--mute);line-height:1.4}
+.map2{display:flex;flex-direction:column;gap:10px}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+.tl h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.tl .r{font-size:clamp(18px,5vw,26px);font-weight:800;margin-bottom:8px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:8px}
+.months span{font-size:clamp(8px,2.4vw,12px);text-align:center;padding:8px 0;background:var(--sea);color:var(--mute);border-radius:3px;font-weight:600}
+.tl p{font-size:12.5px;color:var(--mute);line-height:1.4}
+.big{font-size:clamp(18px,5.4vw,30px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+#ctl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px}
+#pp{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
+#pp svg{width:18px;height:18px;max-height:none}
+#pg{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+#pb{height:100%;width:0;background:var(--red)}
+#sl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute);min-width:44px;text-align:right}
+@media (min-width:820px){.scene{padding-left:40px;padding-right:40px}.map2{flex-direction:row;align-items:center}.map2>svg{flex:1.5;max-height:60dvh}.map2>div{flex:1}svg{max-height:52dvh}}
+</style>
+</head>
+<body>
+<main id="stage" aria-live="off">
+
+<section class="scene" id="s1">
+<div class="kicker">BMKG · Nataru 2026/2027</div>
+<h1>Waspada<br>cuaca ekstrem</h1>
+<p class="sub">16 Provinsi Berstatus Siaga Menjelang Nataru 2026/2027.</p>
+<svg id="m1" viewBox="0 0 800 360" role="img" aria-label="Peta skematis Indonesia dengan awan gelap"><g class="map"><use href="#land"/></g><g id="rain1"></g><g id="clouds"></g><rect id="flash" width="800" height="360" fill="#fff" opacity="0"/></svg>
+<div class="bignum"><b id="n16">16</b><div><div class="big">provinsi siaga</div><span class="chip">17–23 Desember 2026</span></div></div>
+</section>
+
+<section class="scene" id="s2">
+<div class="kicker">Peta persebaran</div>
+<h2>Wilayah berstatus siaga</h2>
+<div class="map2">
+<svg viewBox="0 0 800 360" role="img" aria-label="Peta skematis sembilan provinsi siaga"><use href="#land" class="land2"/><line x1="0" y1="123" x2="800" y2="123" stroke="var(--line)" stroke-dasharray="4 6"/><g id="hls"></g></svg>
+<div><div class="cards" id="cards"></div><p class="note" style="margin-top:8px">Daftar wilayah yang ditampilkan merupakan sebagian dari 16 provinsi berstatus siaga.<br>Peta bersifat skematis; posisi penanda tidak menunjukkan batas wilayah.</p></div>
+</div>
+</section>
+
+<section class="scene" id="s3">
+<div class="kicker">Siklon tropis</div>
+<h2>Ancaman siklon tropis juga perlu diwaspadai</h2>
+<svg id="m3" viewBox="0 0 800 360" role="img" aria-label="Ilustrasi pola musim siklon di utara dan selatan ekuator"><use href="#land"/><line id="eq" x1="0" y1="123" x2="800" y2="123" stroke="var(--ink)" stroke-width="2"/><text x="790" y="115" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">EKUATOR</text><g id="swN" transform="translate(600,55)"></g><g id="swS" transform="translate(430,295)"></g><text x="600" y="108" font-size="13" font-weight="800" text-anchor="middle" fill="var(--north)" id="lN">UTARA</text><text x="430" y="352" font-size="13" font-weight="800" text-anchor="middle" fill="var(--south)" id="lS">SELATAN</text></svg>
+<p class="note">Ilustrasi pola musim aktivitas siklon tropis. Bukan posisi siklon aktual.</p>
+</section>
+
+<section class="scene" id="s4">
+<div class="kicker">Periode aktivitas</div>
+<h2>Kapan siklon umumnya aktif?</h2>
+<div class="tl" id="tS"><h3 style="color:var(--south)">Selatan ekuator</h3><div class="r">November – April</div><div class="months"></div><p>Siklon tropis di wilayah selatan ekuator umumnya aktif pada periode November hingga April.</p></div>
+<div class="tl" id="tN"><h3 style="color:var(--north)">Utara Indonesia</h3><div class="r">Mei – Desember</div><div class="months"></div><p>Aktivitas siklon tropis di wilayah utara Indonesia biasanya berlangsung pada Mei hingga Desember.</p></div>
+</section>
+
+<section class="scene" id="s5">
+<div class="kicker">Perjalanan Nataru</div>
+<h2>Liburan tetap jalan, kewaspadaan jangan ditinggalkan</h2>
+<svg id="m5" viewBox="0 0 400 210" role="img" aria-label="Mobil melintas di jalan saat hujan"><g id="cl5" fill="var(--cloud)"><ellipse cx="120" cy="45" rx="60" ry="24"/><ellipse cx="165" cy="38" rx="45" ry="26"/><ellipse cx="260" cy="52" rx="65" ry="24"/><ellipse cx="305" cy="42" rx="40" ry="22"/></g><g id="rain5"></g><rect y="160" width="400" height="50" fill="var(--ink)" opacity=".9"/><line x1="0" y1="185" x2="400" y2="185" stroke="var(--bg)" stroke-width="3" stroke-dasharray="22 16"/><g id="car"><rect x="0" y="132" width="76" height="22" rx="6" fill="var(--red)"/><path d="M14 132l12-18h30l12 18z" fill="var(--red)"/><path d="M24 130l8-13h10v13zM46 130v-13h9l8 13z" fill="var(--sea)"/><circle cx="18" cy="156" r="8" fill="#111"/><circle cx="60" cy="156" r="8" fill="#111"/></g><g id="warn" transform="translate(340,95)"><path d="M0-22L22 16H-22z" fill="var(--red)"/><rect x="-2" y="-8" width="4" height="14" fill="#fff"/><circle cy="11" r="2.4" fill="#fff"/></g></svg>
+<p class="sub" style="color:var(--ink);font-weight:600">Pantau informasi cuaca terkini dari BMKG sebelum melakukan perjalanan.</p>
+<div class="big" id="fin" style="color:var(--red)">Siapkan perjalanan, waspadai cuaca</div>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="land" class="land">
+<path d="M8 20L60 10L120 70L185 150L195 200L170 235L140 225L100 160L50 95Z"/>
+<path d="M180 245L250 250L330 262L325 278L250 282L185 262Z"/>
+<path d="M250 110L275 60L330 45L385 50L415 90L420 150L395 195L330 205L280 185L255 150Z"/>
+<path d="M430 105L470 98L522 84L528 98L480 112L470 120L480 135L462 150L470 175L500 190L505 215L488 222L478 205L455 215L440 200L450 165L438 135Z"/>
+<path d="M640 70L720 60L780 100L800 150L740 150L700 135L650 120Z"/>
+<ellipse cx="190" cy="174" rx="9" ry="7"/><ellipse cx="560" cy="150" rx="16" ry="10"/><ellipse cx="600" cy="185" rx="12" ry="6"/><ellipse cx="400" cy="268" rx="40" ry="5"/><ellipse cx="500" cy="272" rx="28" ry="5"/>
+</g></defs></svg>
+
+<div id="ctl"><button id="pp" aria-label="Jeda animasi"></button><div id="pg"><div id="pb"></div></div><div id="sl">1/5</div></div>
+
+<script>
+/* ===== DATA: perbarui di sini ketika daftar lengkap 16 provinsi tersedia ===== */
+const TOTAL = 16;
+const PROVINCES = [ // x,y,rx,ry = posisi penanda skematis pada peta
+ {name:"Bangka Belitung",x:190,y:174,rx:13,ry:10},
+ {name:"Lampung",x:172,y:218,rx:15,ry:11},
+ {name:"Kalimantan Utara",x:385,y:62,rx:24,ry:15},
+ {name:"Kalimantan Selatan",x:372,y:182,rx:24,ry:14},
+ {name:"Sulawesi Utara",x:512,y:90,rx:15,ry:9},
+ {name:"Gorontalo",x:468,y:104,rx:15,ry:8},
+ {name:"Sulawesi Tengah",x:452,y:134,rx:14,ry:15},
+ {name:"Sulawesi Barat",x:440,y:168,rx:9,ry:14},
+ {name:"Sulawesi Tenggara",x:482,y:202,rx:16,ry:13}
+];
+const NS="http://www.w3.org/2000/svg", D=7;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+/* Scene 2: penanda & kartu */
+PROVINCES.forEach((p,i)=>{
+  const g=mk("g",{class:"pv"},$("#hls"));
+  mk("ellipse",{class:"hl",cx:p.x,cy:p.y,rx:p.rx,ry:p.ry},g);
+  mk("circle",{class:"badge",cx:p.x,cy:p.y,r:9},g);
+  mk("text",{class:"bt",x:p.x,y:p.y},g).textContent=i+1;
+  const c=document.createElement("div");c.className="card";c.innerHTML=`<i>${i+1}</i>${p.name}`;$("#cards").appendChild(c);
+});
+
+/* Hujan & awan */
+function rain(id,n,w,h,col){const g=$(id);for(let i=0;i<n;i++){const x=Math.random()*w;mk("line",{x1:x,y1:0,x2:x-4,y2:12,stroke:col,"stroke-width":1.4,"stroke-linecap":"round",opacity:.55,class:"drop"},g)
+ .dataset.h=h}}
+rain("#rain1",46,800,360,"var(--south)");rain("#rain5",36,400,160,"var(--south)");
+[["#rain1",360],["#rain5",160]].forEach(([id,h])=>{gsap.utils.toArray(id+" .drop").forEach(d=>gsap.fromTo(d,{y:-20},{y:h,duration:gsap.utils.random(.7,1.3),repeat:-1,ease:"none",delay:Math.random()}))});
+[[120,60,90],[300,40,110],[480,70,100],[660,50,90]].forEach(([x,y,r],i)=>{
+ const g=mk("g",{fill:"var(--cloud)",opacity:.85},$("#clouds"));
+ mk("ellipse",{cx:x,cy:y,rx:r,ry:r*.32},g);mk("ellipse",{cx:x+r*.35,cy:y-r*.18,rx:r*.5,ry:r*.3},g);
+ gsap.to(g,{x:i%2?-30:30,duration:6,yoyo:true,repeat:-1,ease:"sine.inOut"})});
+
+/* Siklon ilustratif */
+function swirl(sel,col,dir){const g=$(sel);let d="";for(let t=0;t<14;t+=.2){const r=3+t*3.2,a=t*dir;d+=(t?"L":"M")+(r*Math.cos(a)).toFixed(1)+" "+(r*Math.sin(a)).toFixed(1)}
+ [0,2.1,4.2].forEach(o=>mk("path",{d,fill:"none",stroke:col,"stroke-width":5,"stroke-linecap":"round",opacity:.55,transform:`rotate(${o*57})`},g));
+ mk("circle",{r:4,fill:col},g);
+ gsap.to(g.children,{rotation:"+="+(dir>0?360:-360),svgOrigin:"0 0",duration:9,repeat:-1,ease:"none",transformOrigin:"0 0"})}
+swirl("#swN","var(--north)",-1);swirl("#swS","var(--south)",1);
+
+/* Timeline bulan */
+const M=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const SOUTH=[0,1,2,3,10,11], NORTH=[4,5,6,7,8,9,10,11];
+[["#tS",SOUTH],["#tN",NORTH]].forEach(([s,a])=>{const m=$(s+" .months");M.forEach((n,i)=>{const e=document.createElement("span");e.textContent=n;e.dataset.on=a.includes(i)?1:0;m.appendChild(e)})});
+
+/* ===== Master timeline ===== */
+const scenes=$$(".scene"), tl=gsap.timeline({paused:true,onUpdate(){$("#pb").style.width=tl.progress()*100+"%"},onComplete(){setIcon(false);ended=true}});
+let ended=false;
+scenes.forEach((s,i)=>{const t=i*D;
+ tl.fromTo(s,{autoAlpha:0},{autoAlpha:1,duration:.7},t);
+ if(i<4)tl.to(s,{autoAlpha:0,duration:.6},t+D-.6);
+ tl.call(()=>{$("#sl").textContent=(i+1)+"/5"},null,t+.1);
+ tl.from(s.querySelectorAll(".kicker,h1,h2,.sub"),{y:18,opacity:0,stagger:.15,duration:.7,ease:"power2.out"},t+.3)});
+
+/* S1 */
+tl.from("#m1 .map",{opacity:0,duration:1},.4)
+  .from("#n16",{scale:.3,opacity:0,duration:1.1,ease:"back.out(1.6)",transformOrigin:"0 50%"},2)
+  .from(".bignum>div",{x:-20,opacity:0,duration:.8},2.5)
+  .to("#flash",{opacity:.35,duration:.08,yoyo:true,repeat:3},3.2)
+  .to("#flash",{opacity:.25,duration:.08,yoyo:true,repeat:1},4.6)
+  .to("#m1",{scale:1.18,duration:2.4,ease:"power1.inOut",transformOrigin:"60% 40%"},D-2.6)
+  .set("#m1",{scale:1},D);
+/* S2 */
+const t2=D;
+tl.from("#s2 svg>use",{opacity:0,duration:1},t2+.5);
+PROVINCES.forEach((p,i)=>{const g=$$(".pv")[i], c=$$(".card")[i], at=t2+1.2+i*.5;
+ tl.from(g,{opacity:0,scale:0,svgOrigin:p.x+" "+p.y,duration:.5,ease:"back.out(2)"},at)
+   .from(c,{opacity:0,y:10,duration:.4},at)});
+tl.from("#s2 .note",{opacity:0,duration:.6},t2+5.8);
+/* S3 */
+const t3=2*D;
+tl.from("#m3 use",{opacity:0,duration:.8},t3+.4)
+  .fromTo("#eq",{strokeDasharray:800,strokeDashoffset:800},{strokeDashoffset:0,duration:1.4,ease:"power2.inOut"},t3+1)
+  .from("#swN,#lN",{opacity:0,scale:.2,svgOrigin:"600 55",duration:1},t3+2.2)
+  .from("#swS,#lS",{opacity:0,duration:1},t3+3.2);
+/* S4 */
+const t4=3*D;
+[["#tS",SOUTH,"var(--south)",0],["#tN",NORTH,"var(--north)",1.8]].forEach(([s,a,col,o])=>{
+ tl.from(s,{opacity:0,x:40,duration:.7,ease:"power2.out"},t4+.8+o)
+   .to(s+" .months span[data-on='1']",{backgroundColor:col,color:"#fff",duration:.3,stagger:.2},t4+1.5+o)});
+/* S5 */
+const t5=4*D;
+tl.from("#cl5",{opacity:0,y:-20,duration:.8},t5+.5)
+  .fromTo("#car",{x:-90},{x:300,duration:4.2,ease:"power1.inOut"},t5+1)
+  .from("#warn",{scale:0,svgOrigin:"340 95",duration:.6,ease:"back.out(2)"},t5+1.6)
+  .to("#warn",{scale:1.15,svgOrigin:"340 95",duration:.5,yoyo:true,repeat:5},t5+2.3)
+  .from("#s5 .sub",{opacity:0,y:10,duration:.7},t5+3.2)
+  .from("#fin",{opacity:0,y:14,duration:.8},t5+4.6);
+tl.to({}, {duration:.01}, 5*D-.2);
+
+/* ===== Kontrol ===== */
+const pp=$("#pp");
+function setIcon(playing){pp.innerHTML=playing?'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg>';pp.setAttribute("aria-label",playing?"Jeda animasi":"Putar animasi")}
+function play(){if(ended){tl.restart();ended=false}else tl.play();gsap.globalTimeline.paused(false);setIcon(true)}
+function pause(){tl.pause();gsap.globalTimeline.pause();setIcon(false)}
+pp.onclick=()=>{(tl.paused()||ended)?play():pause()};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){setIcon(false);tl.progress(0)}else play();
+</script>
+</body>
+</html>
